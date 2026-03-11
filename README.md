@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# REACT + VITE web application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a web app that lets you make a strong memorable password, test your passphrase and educate yourself on this topic.
+You can see it here [pass-forge](https://password-generator-omega-flax-49.vercel.app) and check your cybersecurity posture when it comes to the password side.
 
-Currently, two official plugins are available:
+Application uses CeWL for generating a password list based on the information provided about the user provided by them. It lets them see how similar or identical the password are and change it in case. App also uses recaptcha to avoid bots using this feature for e.g. attacks.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The app lets you read blogs about the password rules, why are they important and what to use cause password itself isnt enough.
 
-## React Compiler
+Other feature of it is to help users create their password thats easy to remeber with thing they've learnt in the blogs. 
+Additionally they can set some rules of how the password would look such as:
+- Uppercase and lowercase letters
+- Numbers
+- Symboles
+- Amount of words
+- Length
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Also the website suggest for the user to visit the [HaveIBeenPwend](https://haveibeenpwned.com/) site to checkout if their password got leaked amongst many data leaks
 
-Note: This will impact Vite dev & build performances.
+## Screenshots
+<img width="2504" height="1289" alt="image" src="https://github.com/user-attachments/assets/b70d2fe4-8dce-48dc-8794-08316c5ebd75" />
+<img width="2504" height="1292" alt="image" src="https://github.com/user-attachments/assets/23758e10-1a4d-4bd5-9a30-a14b6225cab4" />
+<img width="2504" height="1293" alt="image" src="https://github.com/user-attachments/assets/7a7077a1-b383-40fc-bc46-1b78e22bc034" />
+<img width="2500" height="1295" alt="image" src="https://github.com/user-attachments/assets/9db55f8c-254e-459d-b497-ed83464570a5" />
 
-## Expanding the ESLint configuration
+## Tech stack
+- React
+- Vite
+- Typescript
+- Tailwind
+- react query, zod
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Installation
+```cmd
+git clone https://github.com/Adixtin/pass_forge.git
+cd pass_forge
+npm i
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Security Notes
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- No passwords are stored by the application.
+- Password analysis happens locally in the browser.
+- The only external request is Google reCAPTCHA used to prevent automated abuse.
+- The application encourages users to check breach exposure via Have I Been Pwned.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
